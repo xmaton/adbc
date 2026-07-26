@@ -22,11 +22,13 @@ def connect():
 
 def main():
     import pyarrow
-    
+
     print("Nostromo driver")
     with connect() as con:
         with con.cursor() as cur:
-            cur.execute("SELECT * FROM example.arrows")
+            cur.execute("SELECT 1+2, 'aaa'")
+            print(cur.fetchall())
+            cur.execute("insert into t values ({'a': 1, 'b': '1'}, {'a': 2, 'b': '2'}, {'a': 3, 'b': '3'}); select a,b from t")
             print(cur.fetchall())
 
 if __name__ == "__main__":
